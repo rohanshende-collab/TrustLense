@@ -1,0 +1,181 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>TrustLens | Cybersecurity & Digital Trust</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<header class="navbar">
+    <h2>🛡️ TrustLens</h2>
+    <nav>
+        <button onclick="showPage('home')">Home</button>
+        <button onclick="showPage('checker')">Threat Checker</button>
+        <button onclick="showPage('report')">Report Fraud</button>
+        <button onclick="showPage('learn')">Cyber Academy</button>
+        <button onclick="showPage('dashboard')">Dashboard</button>
+    </nav>
+</header>
+
+<main>
+
+<!-- HOME -->
+<section id="home" class="page active">
+    <div class="hero">
+        <p class="tag">CYBERSECURITY & DIGITAL TRUST</p>
+        <h1>Your Digital World,<br><span>Safer.</span></h1>
+        <p>Detect suspicious content, report cyber fraud
+        and learn how to stay safe online.</p>
+
+        <button class="primary" onclick="showPage('checker')">
+            Check Suspicious Content →
+        </button>
+    </div>
+
+    <div class="cards">
+        <div class="card">
+            <h2>🔍 Threat Checker</h2>
+            <p>Analyze suspicious URLs, emails and messages.</p>
+            <button onclick="showPage('checker')">Explore</button>
+        </div>
+
+        <div class="card">
+            <h2>🚨 Report Fraud</h2>
+            <p>Submit and track cyber fraud reports.</p>
+            <button onclick="showPage('report')">Report Now</button>
+        </div>
+
+        <div class="card">
+            <h2>📚 Cyber Academy</h2>
+            <p>Learn cybersecurity through lessons and quizzes.</p>
+            <button onclick="showPage('learn')">Start Learning</button>
+        </div>
+    </div>
+</section>
+
+<!-- THREAT CHECKER -->
+<section id="checker" class="page">
+    <h1>Suspicious Content Checker</h1>
+    <p>Check URLs, emails or messages for common warning signs.</p>
+
+    <div class="panel">
+        <label>Choose content type</label>
+        <select id="contentType">
+            <option value="url">Website URL</option>
+            <option value="message">Email / Message</option>
+        </select>
+
+        <label>Enter suspicious content</label>
+        <textarea id="contentInput"
+        placeholder="Paste a suspicious URL or message here..."></textarea>
+
+        <button class="primary" onclick="checkContent()">
+            Analyze Content
+        </button>
+
+        <div id="checkerResult"></div>
+    </div>
+</section>
+
+<!-- REPORT FRAUD -->
+<section id="report" class="page">
+    <h1>Cyber Fraud Reporting</h1>
+    <p>Report suspicious online activity.</p>
+
+    <div class="panel">
+        <form id="reportForm">
+            <label>Fraud Category</label>
+            <select id="category" required>
+                <option value="">Select category</option>
+                <option>UPI Fraud</option>
+                <option>Banking Scam</option>
+                <option>Phishing</option>
+                <option>Fake Website</option>
+                <option>Other</option>
+            </select>
+
+            <label>Description</label>
+            <textarea id="description"
+            placeholder="Explain what happened..." required></textarea>
+
+            <label>Evidence (optional)</label>
+            <input type="file" id="evidence"
+            accept="image/*,.pdf,.txt">
+
+            <button class="primary" type="submit">
+                Submit Report
+            </button>
+        </form>
+        <p id="reportMessage"></p>
+    </div>
+</section>
+
+<!-- LEARNING -->
+<section id="learn" class="page">
+    <h1>Cyber Academy</h1>
+    <p>Improve your knowledge of online safety.</p>
+
+    <div class="cards">
+        <div class="card">
+            <h2>🎣 Phishing Awareness</h2>
+            <p>Learn how attackers trick users into sharing information.</p>
+        </div>
+        <div class="card">
+            <h2>🔐 Password Safety</h2>
+            <p>Learn how to create and protect strong passwords.</p>
+        </div>
+        <div class="card">
+            <h2>💳 UPI Safety</h2>
+            <p>Understand common payment scams and warning signs.</p>
+        </div>
+    </div>
+
+    <div class="panel">
+        <h2>Quick Cyber Safety Quiz</h2>
+        <p id="quizQuestion"></p>
+        <div id="quizOptions"></div>
+        <p id="quizResult"></p>
+        <button class="primary" onclick="nextQuestion()">Next Question</button>
+    </div>
+</section>
+
+<!-- DASHBOARD -->
+<section id="dashboard" class="page">
+    <h1>Security Dashboard</h1>
+    <p>Your TrustLens activity overview.</p>
+
+    <div class="cards">
+        <div class="card">
+            <h2 id="reportCount">0</h2>
+            <p>Fraud Reports</p>
+        </div>
+        <div class="card">
+            <h2 id="checkCount">0</h2>
+            <p>Content Checks</p>
+        </div>
+        <div class="card">
+            <h2 id="quizScore">0</h2>
+            <p>Quiz Correct Answers</p>
+        </div>
+    </div>
+
+    <div class="panel">
+        <h2>Submitted Reports</h2>
+        <div id="reportList">No reports submitted yet.</div>
+    </div>
+</section>
+
+</main>
+
+<footer>
+    <p>🛡️ TrustLens | Developed by Team Nebula</p>
+    <p>Stay Alert. Stay Secure.</p>
+    <small>Educational tool. Results are indicative, not guarantees of safety.</small>
+</footer>
+
+<script src="script.js"></script>
+</body>
+</html>
